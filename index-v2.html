@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Барьерная бухта" />
+  <meta name="description" content="Тактический атлас Барьерной бухты (Fortnite Infinite) — оригинальная карта, шрифт игры для РУС и ENG, официальные названия + народные локации." />
+  <title>Барьерная бухта — Карта Fortnite Infinite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet" />
+
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%230b1120'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='64' y='82' text-anchor='middle' font-family='Impact,Arial,sans-serif' font-weight='900' font-size='60' fill='%23ffffff'%3E%E2%88%9E%3C/text%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <style>
+    /* Official Fortnite Burbank Big Condensed (with Cyrillic support where available)
+       + guaranteed Cyrillic/Latin condensed black fallback */
+    @font-face {
+      font-family: 'Burbank Big Condensed';
+      src:
+        local('Burbank Big Condensed Black'),
+        local('BurbankBigCondensed-Black'),
+        local('Burbank Big Condensed Bold'),
+        local('BurbankBigCondensed-Bold'),
+        url('https://db.onlinewebfonts.com/t/800e985f75a5a56c2f7b4be502d281a2.woff2') format('woff2'),
+        url('https://db.onlinewebfonts.com/t/800e985f75a5a56c2f7b4be502d281a2.woff') format('woff');
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #070b14;
+      --panel: rgba(12, 18, 32, 0.93);
+      --card: rgba(22, 32, 54, 0.85);
+      --border: rgba(148, 163, 184, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.5);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --red: #f43f5e;
+      --green: #34d399;
+      --fn-font: 'Burbank Big Condensed', 'Sofia Sans Extra Condensed', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea, select { user-select: text; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    /* TOP HUD */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 10px) 8px calc(var(--safe-left) + 10px);
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.65) 75%, rgba(7, 11, 20, 0) 100%);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .topbar-row::-webkit-scrollbar { display: none; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 6px 11px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .brand-title {
+      font-family: var(--fn-font);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(124, 58, 237, 0.3));
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+    .btn-solid {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #6d28d9);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .btn-warn-active {
+      background: rgba(251, 191, 36, 0.25);
+      color: #fef08a;
+      border-color: #fbbf24;
+    }
+
+    /* MAP VIEWPORT */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #0e1e38 0%, #070b14 75%);
+      touch-action: none;
+      cursor: grab;
+    }
+    #viewport.grabbing { cursor: grabbing; }
+    #viewport.placing { cursor: crosshair; }
+
+    #map-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2048px;
+      height: 2048px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #map-fallback-canvas {
+      position: absolute;
+      inset: 0;
+      width: 2048px;
+      height: 2048px;
+      display: block;
+    }
+
+    #map-img, #map-ghost-img {
+      position: absolute;
+      inset: 0;
+      width: 2048px;
+      height: 2048px;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #map-img.loaded { opacity: 1; }
+    #map-ghost-img.show { opacity: 0.48; }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 256px 256px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .grid-overlay.show { opacity: 1; }
+
+    /* MARKERS LAYER */
+    #markers-layer {
+      position: absolute;
+      inset: 0;
+      width: 2048px;
+      height: 2048px;
+      pointer-events: none;
+    }
+
+    .marker {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(var(--inv-scale, 1));
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 6;
+    }
+    .marker:hover { z-index: 30; }
+    .marker.dragging { z-index: 60; cursor: grabbing; }
+    .marker.highlight { z-index: 50; }
+
+    /* AUTHENTIC FORTNITE IN-GAME POI TYPOGRAPHY — NO BOXES, NO ICONS */
+    .poi-text {
+      font-family: var(--fn-font);
+      font-weight: 900;
+      font-size: 31px;
+      line-height: 0.90;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-align: center;
+      max-width: 260px;
+      white-space: normal;
+      word-wrap: break-word;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 6px rgba(5, 9, 16, 0.95);
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.96),
+        0 4px 12px rgba(0, 0, 0, 0.85);
+      padding: 2px 4px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .marker:hover .poi-text {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+    .marker.dragging .poi-text {
+      color: #fde68a;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85));
+    }
+    .marker.highlight .poi-text {
+      color: #7dd3fc;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
+    }
+
+    /* CLEAN MINIMAL TACTICAL PINS (NO EMOJIS — ONLY SHOWN IF USER ENABLES LAYER) */
+    .tac-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      flex-shrink: 0;
+    }
+    .tac-dot.diamond {
+      border-radius: 3px;
+      transform: rotate(45deg);
+      width: 14px;
+      height: 14px;
+    }
+    .tac-label {
+      margin-top: 3px;
+      font-family: var(--fn-font);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 3.5px rgba(5, 9, 16, 0.95);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .cat-boss .tac-dot   { background: #e11d48; border-color: #ffe4e6; }
+    .cat-vault .tac-dot  { background: #7c3aed; border-color: #ede9fe; }
+    .cat-npc .tac-dot    { background: #10b981; border-color: #d1fae5; }
+    .cat-secret .tac-dot { background: #f59e0b; border-color: #fef3c7; }
+    .cat-gas .tac-dot    { background: #0284c7; border-color: #e0f2fe; }
+    .cat-reboot .tac-dot { background: #22c55e; border-color: #dcfce7; }
+    .cat-car .tac-dot    { background: #64748b; border-color: #f1f5f9; }
+    .cat-custom .tac-dot { background: #ec4899; border-color: #fce7f3; }
+
+    /* FLOATING ZOOM CONTROLS */
+    .fab-right {
+      position: fixed;
+      right: calc(var(--safe-right) + 12px);
+      bottom: calc(var(--safe-bottom) + 88px);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fab-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .fab-btn:active { transform: scale(0.93); }
+
+    /* TOAST BANNER */
+    .status-banner {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      top: calc(var(--safe-top) + 96px);
+      z-index: 50;
+      background: rgba(12, 18, 32, 0.95);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.55);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .status-banner.show { display: inline-flex; }
+
+    /* DRAWER / SIDEBAR */
+    .drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding-bottom: calc(var(--safe-bottom) + 10px);
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.6);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 76vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.collapsed {
+      transform: translateY(calc(100% - 72px - var(--safe-bottom)));
+    }
+
+    .drawer-handle-area {
+      padding: 10px 14px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.45);
+      margin: 0 auto 8px;
+    }
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .drawer-tabs::-webkit-scrollbar { display: none; }
+
+    .drawer-body {
+      padding: 6px 14px 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    @media (min-width: 900px) {
+      .drawer {
+        top: calc(var(--safe-top) + 100px);
+        left: 14px;
+        right: auto;
+        bottom: 14px;
+        width: 340px;
+        max-height: none;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding-bottom: 8px;
+      }
+      .drawer.collapsed {
+        transform: translateX(calc(-100% - 20px));
+      }
+      .drawer-handle { display: none; }
+      .fab-right { bottom: 24px; }
+    }
+
+    .desktop-drawer-toggle { display: none; }
+    @media (min-width: 900px) {
+      .desktop-drawer-toggle { display: inline-flex; }
+    }
+
+    /* LAYER GRID */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .layer-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .layer-chip.on {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.16);
+    }
+    .layer-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 0;
+    }
+    .layer-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .layer-count {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(0,0,0,0.35);
+      padding: 2px 6px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .layer-chip.on .layer-count {
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.25);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.78);
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .item-card {
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .item-card:hover { border-color: var(--border-strong); }
+    .item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .item-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .spirit-card {
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+    .spirit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .spirit-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 6, 14, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 700px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0e1629;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      margin-bottom: var(--safe-bottom);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-family: var(--fn-font);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.8);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .img-preview {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .row-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      margin: 0 5px 6px 0;
+    }
+    .info-pill.gold { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+    .info-pill.red { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .info-pill.green { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+
+    .hint-box {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+    .sync-dot.ok { background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .sync-dot.busy { background: #fbbf24; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div>
+          <div class="brand-title">Барьерная бухта</div>
+          <div class="brand-sub" id="api-status-text">Fortnite Infinite</div>
+        </div>
+      </div>
+
+      <button class="btn btn-solid desktop-drawer-toggle" id="btn-toggle-sidebar">Панель</button>
+
+      <div class="pill-group" role="group" aria-label="Язык и подложка карты">
+        <button class="btn active" data-viewmode="ru_mix">РУС (Наши 3 + Игра)</button>
+        <button class="btn" data-viewmode="en_orig">ENG (Оригинал)</button>
+        <button class="btn" data-viewmode="raw_ru">Ориг. карта РУС</button>
+        <button class="btn" data-viewmode="raw_en">Ориг. карта ENG</button>
+        <button class="btn" data-viewmode="clean">Чистая</button>
+      </div>
+    </div>
+
+    <div class="topbar-row">
+      <button class="btn btn-primary" id="btn-add-mode">+ Метка / Тайник</button>
+      <button class="btn btn-solid" id="btn-drag-mode">Двигать названия</button>
+      <button class="btn btn-solid" id="btn-ghost-toggle" style="display:none">Просвет ориг. карты</button>
+      <button class="btn btn-solid" id="btn-duo-modal">Дуо / Юре <span class="sync-dot" id="sync-dot"></span></button>
+      <button class="btn btn-solid" id="btn-upload-map">Своя 4K карта</button>
+      <button class="btn btn-solid" id="btn-grid-toggle">Сетка</button>
+      <button class="btn btn-solid" id="btn-install-help">Установить</button>
+      <input type="file" id="input-4k-map" accept="image/*" hidden />
+    </div>
+  </div>
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner" id="status-banner"></div>
+
+  <!-- INTERACTIVE MAP VIEWPORT -->
+  <div id="viewport">
+    <div id="map-stage">
+      <canvas id="map-fallback-canvas" width="2048" height="2048"></canvas>
+      <img id="map-img" alt="Официальная карта Барьерной бухты" crossorigin="anonymous" />
+      <img id="map-ghost-img" alt="" crossorigin="anonymous" />
+      <div class="grid-overlay" id="grid-overlay"></div>
+      <div id="markers-layer"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING ZOOM BUTTONS -->
+  <div class="fab-right">
+    <button class="fab-btn" id="btn-zoom-in" title="Приблизить">+</button>
+    <button class="fab-btn" id="btn-zoom-out" title="Отдалить">-</button>
+    <button class="fab-btn" id="btn-zoom-reset" title="По центру">◎</button>
+  </div>
+
+  <!-- BOTTOM SHEET (MOBILE) / SIDEBAR (PC) -->
+  <div class="drawer collapsed" id="drawer">
+    <div class="drawer-handle-area" id="drawer-handle-area">
+      <div class="drawer-handle"></div>
+      <div class="drawer-tabs">
+        <button class="btn active" data-tab="layers">Слои</button>
+        <button class="btn" data-tab="pois">Локации (14)</button>
+        <button class="btn" data-tab="spirits">Духи (10)</button>
+        <button class="btn" data-tab="custom">Мои (<span id="custom-count-tab">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB: LAYERS -->
+      <div id="tab-layers">
+        <div class="layers-grid" id="layers-grid"></div>
+        <div class="hint-box">
+          По умолчанию включены <b>только названия локаций без значков</b> — в стиле оригинальной карты Fortnite (11 официальных русских названий из игры + Макеевский родничок, Луганск и Чернобыльский лес).<br/><br/>
+          • <b>Тап по названию</b> — можно переименовать любую локацию.<br/>
+          • <b>Долгое нажатие по карте</b> (или ПКМ на ПК) — поставить тайник со скриншотом.<br/>
+          • <b>Двигать названия</b> — можно сдвинуть подпись точно по оригиналу (включи «Просвет ориг. карты»).
+        </div>
+        <div class="row-actions" style="margin-top:6px">
+          <button class="btn btn-solid" id="btn-only-poi">Только названия</button>
+          <button class="btn btn-solid" id="btn-all-on">Включить все слои</button>
+          <button class="btn btn-solid" id="btn-refresh-api">Обновить с API</button>
+        </div>
+      </div>
+
+      <!-- TAB: POIS -->
+      <div id="tab-pois" style="display:none">
+        <input class="search-box" id="poi-search" placeholder="Поиск локации, босса, NPC..." />
+        <div id="poi-list"></div>
+      </div>
+
+      <!-- TAB: SPIRITS -->
+      <div id="tab-spirits" style="display:none">
+        <div class="hint-box">
+          Все <b>10 духов Fortnite Infinite</b> (до 5 уровня, эвакуация через экстрактор). Лучшая связка для дуо: <b>Fixem + Burdie</b>.
+        </div>
+        <div id="spirits-list"></div>
+      </div>
+
+      <!-- TAB: CUSTOM PINS -->
+      <div id="tab-custom" style="display:none">
+        <div class="row-actions" style="margin-top:0; margin-bottom:10px">
+          <button class="btn btn-primary" id="btn-add-from-tab">+ Добавить тайник / метку</button>
+        </div>
+        <div id="custom-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MARKER DETAILS / EDIT -->
+  <div class="modal-backdrop" id="modal-detail">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="detail-title">Локация</div>
+          <div id="detail-pills" style="margin-top:6px"></div>
+        </div>
+        <button class="close-x" data-close="modal-detail">✕</button>
+      </div>
+      <div id="detail-body"></div>
+      <div id="detail-folk-box" style="display:none; margin-top:12px">
+        <div class="field">
+          <label>Своё название (оставь пустым для официального)</label>
+          <input id="input-folk-name" placeholder="Например: Макеевский родничок" />
+        </div>
+        <div class="field">
+          <label>Заметка по локации</label>
+          <textarea id="input-folk-note" rows="2" placeholder="Где лут, укрытия, ротации..."></textarea>
+        </div>
+      </div>
+      <div class="row-actions" id="detail-actions"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CUSTOM PIN -->
+  <div class="modal-backdrop" id="modal-add">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="add-modal-title">Новая метка</div>
+        <button class="close-x" data-close="modal-add">✕</button>
+      </div>
+      <div class="field">
+        <label>Название</label>
+        <input id="pin-name" placeholder="Например: Пещера за водопадом (3 синих сундука)" />
+      </div>
+      <div class="field">
+        <label>Категория</label>
+        <select id="pin-cat">
+          <option value="secret">Тайник / Секрет</option>
+          <option value="custom">Своя метка</option>
+          <option value="gas">Заправка / Супермаркет</option>
+          <option value="reboot">Фургон возрождения</option>
+          <option value="car">Спавн машины</option>
+          <option value="vault">Хранилище / Башня ∞</option>
+          <option value="boss">Босс</option>
+          <option value="npc">Персонаж (NPC)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Описание / Инструкция</label>
+        <textarea id="pin-desc" rows="3" placeholder="Что сделать и какой лут внутри..."></textarea>
+      </div>
+      <div class="field">
+        <label>Скриншот места (необязательно)</label>
+        <input type="file" id="pin-photo" accept="image/*" />
+        <img id="pin-photo-preview" class="img-preview" style="display:none" alt="Превью" />
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="btn-save-pin">Сохранить</button>
+        <button class="btn btn-solid" data-close="modal-add">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DUO SYNC & EXPORT -->
+  <div class="modal-backdrop" id="modal-duo">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Общая карта с Юрой</div>
+        <button class="close-x" data-close="modal-duo">✕</button>
+      </div>
+
+      <div class="hint-box">
+        <b>Способ 1 (работает всегда и без VPN):</b> скопируй ссылку со всеми вашими названиями, координатами и тайниками и скинь Юре в Telegram/WhatsApp — на iPhone карта сразу обновится.
+      </div>
+      <div class="row-actions" style="margin-top:0; margin-bottom:14px">
+        <button class="btn btn-primary" id="btn-copy-share-link">Скопировать ссылку для Юры</button>
+      </div>
+
+      <div class="field">
+        <label>Способ 2: Живая Дуо-комната (авто-синхронизация)</label>
+        <div style="display:flex; gap:6px">
+          <input id="input-room-code" placeholder="BARRIER-DUO" />
+          <button class="btn btn-primary" id="btn-connect-room" style="flex-shrink:0">Подключить</button>
+        </div>
+        <div id="room-status" style="font-size:11px; color:var(--muted); margin-top:5px">Не подключено (изменения сохраняются на устройстве)</div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label>Шрифт Burbank вручную (если хочешь загрузить свой .ttf / .otf)</label>
+        <div class="row-actions" style="margin-top:4px">
+          <button class="btn btn-solid" id="btn-upload-font">Загрузить файл шрифта</button>
+        </div>
+        <input type="file" id="input-custom-font" accept=".ttf,.otf,.woff,.woff2" hidden />
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label>Бэкап со скриншотами (JSON)</label>
+        <div class="row-actions" style="margin-top:4px">
+          <button class="btn btn-solid" id="btn-export-json">Скачать</button>
+          <button class="btn btn-solid" id="btn-import-json">Загрузить</button>
+          <button class="btn btn-danger" id="btn-reset-all">Сброс</button>
+        </div>
+        <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALL AS APP -->
+  <div class="modal-backdrop" id="modal-install">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Установить как приложение</div>
+        <button class="close-x" data-close="modal-install">✕</button>
+      </div>
+      <div class="hint-box">
+        <b>Android (Google Chrome):</b><br/>
+        Меню (⋮) в правом верхнем углу → <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b> → <b>Установить</b>.
+      </div>
+      <div class="hint-box">
+        <b>iPhone (для Юры — открывать в Safari):</b><br/>
+        Кнопка <b>«Поделиться»</b> (внизу по центру) → <b>«На экран „Домой“»</b> → <b>Добавить</b>.
+      </div>
+      <div class="hint-box">
+        <b>ПК (Chrome / Edge / Яндекс):</b><br/>
+        Значок установки в адресной строке справа → <b>Установить</b>.
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="btn-pwa-prompt" style="display:none">Установить сейчас</button>
+        <button class="btn btn-solid" data-close="modal-install">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. PWA MANIFEST & TOUCH ICON
+     ========================================================================= */
+  function setupPWA() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 192; c.height = 192;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 192, 192);
+      g.addColorStop(0, '#0ea5e9');
+      g.addColorStop(1, '#7c3aed');
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, 192, 192);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.roundRect(14, 14, 164, 164, 34);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 92px Impact, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('∞', 96, 102);
+      const iconPng = c.toDataURL('image/png');
+      document.getElementById('apple-touch-icon').href = iconPng;
+
+      const manifest = {
+        name: 'Барьерная бухта — Fortnite Infinite',
+        short_name: 'Барьерная бухта',
+        start_url: '.',
+        display: 'standalone',
+        orientation: 'any',
+        background_color: '#070b14',
+        theme_color: '#090d16',
+        icons: [{ src: iconPng, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+    } catch (e) {}
+  }
+  setupPWA();
+
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('btn-pwa-prompt');
+    if (btn) btn.style.display = 'inline-flex';
+  });
+
+  /* =========================================================================
+     2. DATASET: BARRIER BAY (FORTNITE INFINITE)
+     By default ONLY 'poi' is ON — zero icon clutter!
+     All 11 official RU names sync live from fortnite-api.com/v1/map?language=ru
+     and 3 custom folk names blend seamlessly with the exact same Fortnite font.
+     ========================================================================= */
+  const CATEGORY_META = {
+    poi:    { label: 'Названия локаций', color: '#ffffff', defaultOn: true  },
+    boss:   { label: 'Боссы',            color: '#e11d48', defaultOn: false },
+    vault:  { label: 'Хранилища ∞',      color: '#7c3aed', defaultOn: false },
+    npc:    { label: 'Персонажи (NPC)',  color: '#10b981', defaultOn: false },
+    secret: { label: 'Тайники',          color: '#f59e0b', defaultOn: false },
+    custom: { label: 'Мои метки',        color: '#ec4899', defaultOn: false },
+    gas:    { label: 'Заправки',         color: '#0284c7', defaultOn: false },
+    reboot: { label: 'Фургоны',          color: '#22c55e', defaultOn: false },
+    car:    { label: 'Машины',           color: '#94a3b8', defaultOn: false }
+  };
+
+  const BASE_POIS = [
+    { id: 'poi_signal_summit',  en: 'Signal Summit',  ru: 'Сигнальная вершина', x: 48.0, y: 12.5, region: 'Север (снег)', desc: 'Единственная полностью заснеженная локация. Спокойный лут на окраине.' },
+    { id: 'poi_ripe_retreat',   en: 'Ripe Retreat',   ru: 'Спелое укрытие',     x: 34.5, y: 24.5, region: 'Северо-запад', desc: 'Зелёные холмы под линией снега, дороги ведут к центру.' },
+    { id: 'poi_weeping_waters', en: 'Weeping Waters', ru: 'Плачущие ручьи',     x: 56.5, y: 24.0, region: 'Север (синий лес)', desc: 'Синий лес и древние руины. Внутри руин стоит бесплатный медик-наёмник Rosie, на северном краю — Хранилище ∞ #1.' },
+    { id: 'poi_slurp_station',  en: 'Slurp Station',  ru: 'Станция «Нектар»',   x: 75.0, y: 22.0, region: 'Северо-восток', desc: 'У самой Стены в конце нектарных потоков. На парковке у синего контейнера — бесплатный наёмник Vexx.' },
+    { id: 'poi_biters_bay',     en: 'Biters Bay',     ru: 'Зубастая бухта',     x: 20.5, y: 28.5, region: 'Северо-западное побережье', desc: 'Островки, лодки и мелководье. Рядом тихий остров Banana Sands.' },
+    { id: 'poi_ruins_reef',     en: 'Ruins Reef',     ru: 'Риф руин',           x: 18.5, y: 47.0, region: 'Западное побережье', desc: 'Бирюзовая бухта с островом. На южном краю — Хранилище ∞ #2, западнее — NPC Aria (бесплатный разлом).' },
+    { id: 'poi_peelys_point',   en: "Peely's Point",  ru: 'Мыс Банана',         x: 42.5, y: 39.5, region: 'Центр-север', desc: 'Джунглевые хижины и водопад. Босс Wall Warden Peely (Wall Warden DMR + Нектар).' },
+    { id: 'poi_hungry_heights', en: 'Hungry Heights', ru: 'Голодный город',     x: 45.5, y: 55.5, region: 'Центр', desc: 'Самый крупный город карты. Здесь стоят Thor (разлом) и в подземном бункере восточнее — Asher (разлом).' },
+    { id: 'poi_rifted_relics',  en: 'Rifted Relics',  ru: 'Реликвии разлома',   x: 64.0, y: 51.0, region: 'Центр-восток', desc: 'Музей на реке. Часто спавнятся Громсекира и Визор Циклопа.' },
+    { id: 'poi_wallside_watch', en: 'Wallside Watch', ru: 'Пристенный дозор',   x: 82.0, y: 44.5, region: 'Восток (у Стены)', desc: 'Город прямо у гигантской Стены. В северо-западном углу — Хранилище ∞ #3.' },
+    { id: 'poi_flaming_fields', en: 'Flaming Fields', ru: 'Пылающие поля',      x: 21.0, y: 65.0, region: 'Дальний запад', desc: 'Ферма перцев Liquid Regret Farms. Босс Joey Caliente («Последний вздох» + острый отвар), восточнее — Хранилище ∞ #4.' },
+    { id: 'poi_burdies',        en: 'Burdies',        ru: 'Пташки',             x: 81.0, y: 65.0, region: 'Восток у озера', desc: 'Крупная заправка-супермаркет под Стеной. Внутри — NPC Sgt. Drake (бесплатный разлом).' },
+    { id: 'poi_pitchers_pit',   en: "Pitcher's Pit",  ru: 'Кувшинная котловина',x: 68.5, y: 78.5, region: 'Юго-восток (красный лес)', desc: 'Красный осенний лес и бейсбольное поле. Босс Wall Warden Brite Bomber («Точка излома») и восточнее — Хранилище ∞ #5.' },
+    { id: 'poi_bluebell_bluffs',en: 'Bluebell Bluffs',ru: 'Колокольчиковые утёсы',x: 42.0, y: 83.5, region: 'Южное побережье', desc: 'Синие цветочные поля на южном берегу. В центре полей — Хранилище ∞ #6.' }
+  ];
+
+  // Clean folk names WITHOUT any emojis or icons!
+  const DEFAULT_FOLK_NAMES = {
+    poi_weeping_waters: 'Макеевский родничок',
+    poi_hungry_heights: 'Луганск',
+    poi_pitchers_pit:   'Чернобыльский лес'
+  };
+
+  const BASE_MARKERS = [
+    // 3 BOSSES
+    { id: 'boss_peely', cat: 'boss', name: 'Wall Warden Peely', x: 43.2, y: 38.0, desc: 'Мыс Банана. Дроп: Wall Warden DMR + Нектар + импульски.' },
+    { id: 'boss_brite', cat: 'boss', name: 'Wall Warden Brite Bomber', x: 67.2, y: 77.2, desc: 'Чернобыльский лес (у бейсбольного поля). Дроп: эпическая «Точка излома» + прилипалы.' },
+    { id: 'boss_joey',  cat: 'boss', name: 'Joey Caliente', x: 19.8, y: 64.0, desc: 'Пылающие поля (ферма перцев). Дроп: эпический «Последний вздох» + острый отвар.' },
+
+    // 6 INFINITY VAULTS
+    { id: 'vault_1', cat: 'vault', name: 'Хранилище ∞ #1', x: 54.0, y: 19.2, desc: 'Северный край Макеевского родничка. Открывается для всех при вторжении Бесконечного.' },
+    { id: 'vault_2', cat: 'vault', name: 'Хранилище ∞ #2', x: 19.5, y: 52.0, desc: 'Южный край бухты Риф руин.' },
+    { id: 'vault_3', cat: 'vault', name: 'Хранилище ∞ #3', x: 78.2, y: 41.2, desc: 'Северо-западный угол Пристенного дозора.' },
+    { id: 'vault_4', cat: 'vault', name: 'Хранилище ∞ #4', x: 26.8, y: 65.5, desc: 'Восточный край Пылающих полей.' },
+    { id: 'vault_5', cat: 'vault', name: 'Хранилище ∞ #5', x: 73.2, y: 78.8, desc: 'К востоку от бейсбольного поля в Чернобыльском лесу.' },
+    { id: 'vault_6', cat: 'vault', name: 'Хранилище ∞ #6', x: 42.5, y: 81.0, desc: 'Центр южных синих полей (Колокольчиковые утёсы).' },
+
+    // 6 FREE NPCS
+    { id: 'npc_rosie', cat: 'npc', name: 'Rosie (Хилер)', x: 57.5, y: 25.8, desc: 'Макеевский родничок: внутри руин у бассейна. Бесплатный наёмник-медик.' },
+    { id: 'npc_vexx',  cat: 'npc', name: 'Vexx (Взрывник)', x: 76.2, y: 24.0, desc: 'Станция «Нектар»: на парковке у синего контейнера. Бесплатный наёмник.' },
+    { id: 'npc_thor',  cat: 'npc', name: 'Thor (Разлом)', x: 44.2, y: 53.8, desc: 'Луганск: парк у скалодрома. Бесплатный Разлом.' },
+    { id: 'npc_asher', cat: 'npc', name: 'Asher (Разлом)', x: 51.8, y: 53.2, desc: 'Бункер The Hideaway восточнее Луганска. Бесплатный Разлом.' },
+    { id: 'npc_drake', cat: 'npc', name: 'Sgt. Drake (Разлом)', x: 82.0, y: 66.2, desc: 'Внутри заправки Burdies под Стеной. Бесплатный Разлом.' },
+    { id: 'npc_aria',  cat: 'npc', name: 'Aria (Разлом)', x: 12.2, y: 53.5, desc: 'Западный мыс Last Point (западнее Рифа руин). Бесплатный Разлом.' },
+
+    // SECRETS
+    { id: 'sec_mjolnir', cat: 'secret', name: 'Кратер Мьёльнира', x: 52.0, y: 44.5, desc: 'Запечатанный Мьёльнир. Откроется на весь мир после первой серии из 22 побед подряд.' },
+    { id: 'sec_hideaway', cat: 'secret', name: 'Бункер The Hideaway', x: 51.0, y: 52.0, desc: 'Подземная комната с экранами восточнее Луганска.' },
+    { id: 'sec_ruins_1', cat: 'secret', name: 'Руины Бесконечности', x: 48.0, y: 37.5, desc: 'Усиленные сундуки при вторжении Бесконечного.' },
+    { id: 'sec_carl', cat: 'secret', name: "Carl's Castle", x: 55.5, y: 81.5, desc: 'Скрытые руины между утёсами и Чернобыльским лесом.' },
+
+    // GAS STATIONS
+    { id: 'gas_1', cat: 'gas', name: 'Заправка Burdies', x: 80.5, y: 64.2, desc: 'Супермаркет-заправка под Стеной.' },
+    { id: 'gas_2', cat: 'gas', name: "Wally's Repairs", x: 80.0, y: 36.0, desc: 'Мастерская и заправка севернее Пристенного дозора.' },
+    { id: 'gas_3', cat: 'gas', name: 'Заправка Луганск (З)', x: 38.0, y: 54.5, desc: 'На западной трассе от Луганска.' },
+    { id: 'gas_4', cat: 'gas', name: 'Terra-Bull Tractors', x: 30.5, y: 53.5, desc: 'Между Рифом руин и Луганском.' },
+    { id: 'gas_5', cat: 'gas', name: 'Заправка Поля (ЮВ)', x: 27.5, y: 71.5, desc: 'На выезде из Пылающих полей.' },
+    { id: 'gas_6', cat: 'gas', name: 'Северная заправка', x: 37.5, y: 28.5, desc: 'Южнее Спелого укрытия.' },
+    { id: 'gas_7', cat: 'gas', name: 'Заправка у леса', x: 63.0, y: 72.0, desc: 'Дорога к Чернобыльскому лесу.' },
+
+    // REBOOT VANS
+    { id: 'reb_1',  cat: 'reboot', name: 'Фургон — Луганск', x: 46.8, y: 57.2, desc: 'Центральная площадь.' },
+    { id: 'reb_2',  cat: 'reboot', name: 'Фургон — Родничок', x: 55.2, y: 26.2, desc: 'У входа в руины.' },
+    { id: 'reb_3',  cat: 'reboot', name: 'Фургон — Мыс Банана', x: 41.0, y: 40.8, desc: 'У главной дороги.' },
+    { id: 'reb_4',  cat: 'reboot', name: 'Фургон — Реликвии', x: 65.5, y: 52.5, desc: 'Возле музея.' },
+    { id: 'reb_5',  cat: 'reboot', name: 'Фургон — Дозор', x: 83.2, y: 46.5, desc: 'На окраине города.' },
+    { id: 'reb_6',  cat: 'reboot', name: 'Фургон — Лес', x: 69.5, y: 80.2, desc: 'Рядом с бейсбольным полем.' },
+    { id: 'reb_7',  cat: 'reboot', name: 'Фургон — Поля', x: 22.8, y: 66.8, desc: 'Между амбарами.' },
+    { id: 'reb_8',  cat: 'reboot', name: 'Фургон — Риф', x: 17.2, y: 45.8, desc: 'На берегу бухты.' },
+    { id: 'reb_9',  cat: 'reboot', name: 'Фургон — Нектар', x: 73.5, y: 23.8, desc: 'У главного корпуса.' },
+    { id: 'reb_10', cat: 'reboot', name: 'Фургон — Утёсы', x: 40.5, y: 84.5, desc: 'На южной дороге.' },
+
+    // CARS
+    { id: 'car_1', cat: 'car', name: 'Парковка Луганска', x: 44.0, y: 58.5, desc: '2–3 машины.' },
+    { id: 'car_2', cat: 'car', name: 'Трасса Полей', x: 24.5, y: 68.5, desc: 'Быстрый выезд из первой бури.' },
+    { id: 'car_3', cat: 'car', name: 'Парковка Нектара', x: 77.2, y: 22.8, desc: 'Возле NPC Vexx.' },
+    { id: 'car_4', cat: 'car', name: 'Выезд с Родничка', x: 59.5, y: 27.5, desc: 'Дорога в сторону центра.' },
+    { id: 'car_5', cat: 'car', name: 'Стоянка Burdies', x: 79.0, y: 66.8, desc: 'Обычно 2+ машины.' },
+    { id: 'car_6', cat: 'car', name: 'Трасса у Леса', x: 65.5, y: 76.5, desc: 'Удобно вывозить лут из Хранилища #5.' }
+  ];
+
+  const SPIRITS_DATA = [
+    { name: 'Fixem (Фиксем)', role: 'Транспорт', desc: 'Усиливает прочность машины и сильно снижает расход топлива (до 5 ур.).' },
+    { name: 'Burdie (Бёрди)', role: 'Дуо-хил', desc: 'При лечении часть ХП/щита автоматически прилетает напарнику рядом.' },
+    { name: 'Maddival (Мэддивал)', role: 'Защита', desc: 'Автоматически ставит малый защитный купол при сносе щита.' },
+    { name: 'Dirk (Дирк)', role: 'Стелс', desc: 'Присядь на пару секунд — уходишь в невидимость.' },
+    { name: 'Fin (Фин)', role: 'Бесконечный', desc: 'Качается за убийства Бесконечных. На 5 ур. даёт носить сразу ДВЕ красные пушки.' },
+    { name: 'Nox (Нокс)', role: 'Откат', desc: 'Ускоряет перезарядку способностей и предметов.' },
+    { name: 'Stitchup (Стичап)', role: 'Хил+', desc: 'Увеличивает эффективность лечащих расходников.' },
+    { name: 'Specks (Спекс)', role: 'Опыт', desc: 'Остальные духи в инвентаре пассивно получают опыт.' },
+    { name: 'Durrry (Дарри)', role: 'Еда', desc: 'Еда чаще падает и лечит заметно сильнее.' },
+    { name: 'Cammo (Каммо)', role: 'Патроны', desc: 'Подкидывает патроны при каждом повышении уровня.' }
+  ];
+
+  /* =========================================================================
+     3. STATE & PERSISTENCE (v4 — clean without emojis)
+     ========================================================================= */
+  const STORAGE_KEY = 'barrier_bay_atlas_v4';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {};
+  }
+
+  const saved = loadState();
+  const state = {
+    viewMode: saved.viewMode || 'ru_mix', // 'ru_mix' | 'en_orig' | 'raw_ru' | 'raw_en' | 'clean' | 'custom4k'
+    layers: Object.assign(
+      Object.fromEntries(Object.entries(CATEGORY_META).map(([k, v]) => [k, v.defaultOn])),
+      saved.layers || {}
+    ),
+    folkNames: Object.assign({ ...DEFAULT_FOLK_NAMES }, saved.folkNames || {}),
+    folkNotes: saved.folkNotes || {},
+    movedCoords: saved.movedCoords || {},
+    customPins: Array.isArray(saved.customPins) ? saved.customPins : [],
+    roomCode: saved.roomCode || '',
+    grid: !!saved.grid,
+    apiMaps: {
+      blank: 'https://fortnite-api.com/images/map.png',
+      ru:    'https://fortnite-api.com/images/map_ru.png',
+      en:    'https://fortnite-api.com/images/map_en.png'
+    },
+    apiPoiNames: {}
+  };
+
+  function saveState(broadcast = true) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        viewMode: state.viewMode,
+        layers: state.layers,
+        folkNames: state.folkNames,
+        folkNotes: state.folkNotes,
+        movedCoords: state.movedCoords,
+        customPins: state.customPins,
+        roomCode: state.roomCode,
+        grid: state.grid
+      }));
+    } catch (e) {
+      showBanner('Память браузера заполнена — удали пару тяжёлых фото', 3200);
+    }
+    if (broadcast && state.roomCode) pushRoomUpdate();
+  }
+
+  // IndexedDB for 4K map & optional custom TTF/OTF font
+  function idbOpen() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('BarrierBayAtlasDB_v4', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('kv');
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function idbPut(key, val) {
+    const db = await idbOpen();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(val, key);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function idbGet(key) {
+    try {
+      const db = await idbOpen();
+      return await new Promise((res) => {
+        const tx = db.transaction('kv', 'readonly');
+        const r = tx.objectStore('kv').get(key);
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => res(null);
+      });
+    } catch { return null; }
+  }
+
+  async function applyCustomFontBuffer(buf) {
+    if (!buf) return;
+    try {
+      const face = new FontFace('Burbank Big Condensed', buf, { weight: '700 900', style: 'normal' });
+      await face.load();
+      document.fonts.add(face);
+    } catch (e) {}
+  }
+
+  /* =========================================================================
+     4. FALLBACK CANVAS (WHILE OFFICIAL IMAGE LOADS)
+     ========================================================================= */
+  function drawFallbackMap() {
+    const c = document.getElementById('map-fallback-canvas');
+    const ctx = c.getContext('2d');
+    const W = 2048, H = 2048;
+
+    const ocean = ctx.createRadialGradient(W * 0.48, H * 0.5, 180, W * 0.5, H * 0.5, 1250);
+    ocean.addColorStop(0, '#0f3354');
+    ocean.addColorStop(0.6, '#0b223d');
+    ocean.addColorStop(1, '#061121');
+    ctx.fillStyle = ocean;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(W * 0.88, H * 0.08);
+    ctx.lineTo(W * 0.90, H * 0.90);
+    ctx.quadraticCurveTo(W * 0.72, H * 0.93, W * 0.55, H * 0.90);
+    ctx.quadraticCurveTo(W * 0.34, H * 0.92, W * 0.24, H * 0.80);
+    ctx.quadraticCurveTo(W * 0.11, H * 0.70, W * 0.12, H * 0.55);
+    ctx.quadraticCurveTo(W * 0.09, H * 0.42, W * 0.16, H * 0.26);
+    ctx.quadraticCurveTo(W * 0.28, H * 0.12, W * 0.50, H * 0.07);
+    ctx.closePath();
+
+    const landGrad = ctx.createLinearGradient(0, H * 0.08, 0, H * 0.92);
+    landGrad.addColorStop(0, '#475569');
+    landGrad.addColorStop(0.22, '#1f4b4a');
+    landGrad.addColorStop(0.55, '#254a2e');
+    landGrad.addColorStop(0.82, '#5c3b22');
+    landGrad.addColorStop(1, '#264459');
+    ctx.fillStyle = landGrad;
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.32)';
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.fillRect(W * 0.885, H * 0.06, 22, H * 0.86);
+  }
+  drawFallbackMap();
+
+  /* =========================================================================
+     5. LIVE FORTNITE-API SYNC (OFFICIAL MAP + OFFICIAL RU & EN TRANSLATIONS)
+     ========================================================================= */
+  const mapImg = document.getElementById('map-img');
+  const ghostImg = document.getElementById('map-ghost-img');
+  const apiStatusText = document.getElementById('api-status-text');
+
+  function normKey(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  async function fetchOfficialFortniteAPI(showToast = false) {
+    apiStatusText.textContent = 'Загрузка официальной карты...';
+    try {
+      const [resRu, resEn] = await Promise.all([
+        fetch('https://fortnite-api.com/v1/map?language=ru').then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('https://fortnite-api.com/v1/map?language=en').then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+
+      const dRu = resRu && resRu.data;
+      const dEn = resEn && resEn.data;
+
+      if (dRu && dRu.images) {
+        if (dRu.images.blank) state.apiMaps.blank = dRu.images.blank;
+        if (dRu.images.pois)  state.apiMaps.ru = dRu.images.pois;
+      }
+      if (dEn && dEn.images) {
+        if (dEn.images.blank && !state.apiMaps.blank) state.apiMaps.blank = dEn.images.blank;
+        if (dEn.images.pois) state.apiMaps.en = dEn.images.pois;
+      }
+
+      if (dRu && Array.isArray(dRu.pois) && dEn && Array.isArray(dEn.pois)) {
+        const ruById = new Map(dRu.pois.map(p => [p.id, (p.name || '').trim()]));
+        for (const pEn of dEn.pois) {
+          const enName = (pEn.name || '').trim();
+          const ruName = ruById.get(pEn.id) || '';
+          if (enName) {
+            state.apiPoiNames[normKey(enName)] = { en: enName, ru: ruName || enName };
+          }
+        }
+        // Apply exact official in-game translations from Fortnite
+        for (const p of BASE_POIS) {
+          const match = state.apiPoiNames[normKey(p.en)];
+          if (match) {
+            p.en = match.en;
+            if (match.ru) p.ru = match.ru;
+          }
+        }
+        apiStatusText.textContent = 'Официальная карта • Live API';
+        if (showToast) showBanner('Официальная карта и переводы РУС/ENG обновлены из игры', 2800);
+      } else {
+        apiStatusText.textContent = 'Fortnite Infinite';
+      }
+    } catch (err) {
+      apiStatusText.textContent = 'Автономный режим';
+    }
+    applyMapSource();
+    renderAll();
+  }
+
+  let cachedCustom4k = null;
+  let ghostOn = false;
+
+  async function applyMapSource() {
+    document.querySelectorAll('[data-viewmode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.viewmode === state.viewMode);
+    });
+
+    const bust = 'v=' + new Date().toISOString().slice(0, 10);
+    const addBust = (u) => u + (u.includes('?') ? '&' : '?') + bust;
+
+    if (state.viewMode === 'custom4k') {
+      if (!cachedCustom4k) cachedCustom4k = await idbGet('bg4k');
+      if (cachedCustom4k) {
+        mapImg.classList.remove('loaded');
+        mapImg.src = cachedCustom4k;
+        renderMarkers();
+        return;
+      } else {
+        state.viewMode = 'ru_mix';
+      }
+    }
+
+    let url = state.apiMaps.blank;
+    if (state.viewMode === 'raw_ru') url = state.apiMaps.ru;
+    else if (state.viewMode === 'raw_en') url = state.apiMaps.en;
+
+    mapImg.classList.remove('loaded');
+    mapImg.src = addBust(url);
+
+    // Prepare ghost alignment overlay (official Russian map)
+    ghostImg.src = addBust(state.viewMode === 'en_orig' ? state.apiMaps.en : state.apiMaps.ru);
+    ghostImg.classList.toggle('show', ghostOn && (state.viewMode === 'ru_mix' || state.viewMode === 'en_orig' || state.viewMode === 'custom4k'));
+
+    renderMarkers();
+  }
+
+  mapImg.addEventListener('load', () => mapImg.classList.add('loaded'));
+  mapImg.addEventListener('error', () => {
+    mapImg.classList.remove('loaded');
+    showBanner('Не удалось загрузить текстуру карты — проверь интернет или загрузи свою 4K карту', 3400);
+  });
+
+  /* =========================================================================
+     6. PAN & PINCH-ZOOM ENGINE
+     ========================================================================= */
+  const viewport = document.getElementById('viewport');
+  const stage = document.getElementById('map-stage');
+  const MAP_SIZE = 2048;
+
+  const cam = { x: 0, y: 0, scale: 0.4, minScale: 0.17, maxScale: 3.2 };
+
+  function updateTransform() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const sw = MAP_SIZE * cam.scale;
+    const sh = MAP_SIZE * cam.scale;
+    const margin = 140;
+    if (cam.x > vw - margin) cam.x = vw - margin;
+    if (cam.x < margin - sw) cam.x = margin - sw;
+    if (cam.y > vh - margin) cam.y = vh - margin;
+    if (cam.y < margin - sh) cam.y = margin - sh;
+
+    stage.style.transform = `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.scale})`;
+    const inv = Math.max(0.58, Math.min(2.25, 1 / Math.pow(cam.scale, 0.72)));
+    stage.style.setProperty('--inv-scale', inv.toFixed(3));
+  }
+
+  function resetView() {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    const fit = Math.min(vw / MAP_SIZE, vh / MAP_SIZE) * 0.96;
+    cam.scale = Math.max(cam.minScale, Math.min(1.2, fit));
+    cam.x = (vw - MAP_SIZE * cam.scale) / 2;
+    cam.y = (vh - MAP_SIZE * cam.scale) / 2;
+    updateTransform();
+  }
+
+  function zoomAt(clientX, clientY, factor) {
+    const nextScale = Math.max(cam.minScale, Math.min(cam.maxScale, cam.scale * factor));
+    const ratio = nextScale / cam.scale;
+    cam.x = clientX - (clientX - cam.x) * ratio;
+    cam.y = clientY - (clientY - cam.y) * ratio;
+    cam.scale = nextScale;
+    updateTransform();
+  }
+
+  function focusOnPercent(px, py, targetScale = 1.1) {
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    cam.scale = Math.max(cam.scale, targetScale);
+    cam.x = vw / 2 - (px / 100) * MAP_SIZE * cam.scale;
+    cam.y = vh / 2 - (py / 100) * MAP_SIZE * cam.scale;
+    updateTransform();
+  }
+
+  function clientToPercent(clientX, clientY) {
+    const mapX = (clientX - cam.x) / cam.scale;
+    const mapY = (clientY - cam.y) / cam.scale;
+    return {
+      x: Math.max(0.5, Math.min(99.5, (mapX / MAP_SIZE) * 100)),
+      y: Math.max(0.5, Math.min(99.5, (mapY / MAP_SIZE) * 100))
+    };
+  }
+
+  let addMode = false;
+  let dragPinsMode = false;
+  let draggingMarkerId = null;
+
+  function setAddMode(on) {
+    addMode = on;
+    if (on) setDragPinsMode(false);
+    viewport.classList.toggle('placing', addMode);
+    const b = document.getElementById('btn-add-mode');
+    b.classList.toggle('btn-warn-active', addMode);
+    b.textContent = addMode ? 'Тапни по карте...' : '+ Метка / Тайник';
+    if (addMode) {
+      collapseDrawerMobile();
+      showBanner('Нажми в любую точку карты, чтобы поставить тайник или метку', 2800);
+    }
+  }
+
+  function setDragPinsMode(on) {
+    dragPinsMode = on;
+    if (on) {
+      addMode = false;
+      viewport.classList.remove('placing');
+      document.getElementById('btn-add-mode').classList.remove('btn-warn-active');
+      document.getElementById('btn-add-mode').textContent = '+ Метка / Тайник';
+    }
+    const b = document.getElementById('btn-drag-mode');
+    b.classList.toggle('btn-warn-active', dragPinsMode);
+    b.textContent = dragPinsMode ? 'Готово (двигать)' : 'Двигать названия';
+    document.getElementById('btn-ghost-toggle').style.display = dragPinsMode ? 'inline-flex' : 'none';
+    if (!dragPinsMode && ghostOn) {
+      ghostOn = false;
+      document.getElementById('btn-ghost-toggle').classList.remove('active');
+      ghostImg.classList.remove('show');
+    }
+    if (dragPinsMode) {
+      collapseDrawerMobile();
+      showBanner('Тяни любое название или метку по карте. Можно включить «Просвет ориг. карты» для точного совпадения.', 3800);
+    }
+  }
+
+  const pointers = new Map();
+  let lastCenter = null;
+  let lastDist = null;
+  let downPos = null;
+  let longPressTimer = null;
+  let movedFar = false;
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (draggingMarkerId) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    viewport.setPointerCapture(e.pointerId);
+
+    if (pointers.size === 1) {
+      movedFar = false;
+      downPos = { x: e.clientX, y: e.clientY };
+      viewport.classList.add('grabbing');
+
+      clearTimeout(longPressTimer);
+      if (!dragPinsMode && !addMode && e.target.closest('.marker') === null) {
+        longPressTimer = setTimeout(() => {
+          if (!movedFar && pointers.size === 1) {
+            const pt = clientToPercent(e.clientX, e.clientY);
+            openAddPinModal(pt.x, pt.y);
+          }
+        }, 560);
+      }
+    } else if (pointers.size === 2) {
+      clearTimeout(longPressTimer);
+      const pts = [...pointers.values()];
+      lastDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      lastCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    }
+  });
+
+  viewport.addEventListener('pointermove', (e) => {
+    if (draggingMarkerId) {
+      const pt = clientToPercent(e.clientX, e.clientY);
+      applyMarkerCoord(draggingMarkerId, pt.x, pt.y);
+      return;
+    }
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1) {
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      if (downPos && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 8) {
+        movedFar = true;
+        clearTimeout(longPressTimer);
+      }
+      cam.x += dx;
+      cam.y += dy;
+      updateTransform();
+    } else if (pointers.size === 2) {
+      movedFar = true;
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const center = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      if (lastDist && dist > 10) {
+        cam.x += center.x - lastCenter.x;
+        cam.y += center.y - lastCenter.y;
+        zoomAt(center.x, center.y, dist / lastDist);
+      }
+      lastDist = dist;
+      lastCenter = center;
+    }
+  });
+
+  function endPointer(e) {
+    clearTimeout(longPressTimer);
+    if (draggingMarkerId) {
+      const el = document.querySelector(`[data-marker-id="${draggingMarkerId}"]`);
+      if (el) el.classList.remove('dragging');
+      draggingMarkerId = null;
+      saveState(true);
+      showBanner('Позиция сохранена', 1500);
+      return;
+    }
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+
+    if (pointers.size < 2) { lastDist = null; lastCenter = null; }
+    if (pointers.size === 0) {
+      viewport.classList.remove('grabbing');
+      if (!movedFar && addMode && e.button !== 2) {
+        const pt = clientToPercent(e.clientX, e.clientY);
+        setAddMode(false);
+        openAddPinModal(pt.x, pt.y);
+      }
+    }
+  }
+  viewport.addEventListener('pointerup', endPointer);
+  viewport.addEventListener('pointercancel', endPointer);
+
+  viewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.16 : 1 / 1.16);
+  }, { passive: false });
+
+  viewport.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const pt = clientToPercent(e.clientX, e.clientY);
+    openAddPinModal(pt.x, pt.y);
+  });
+
+  window.addEventListener('resize', updateTransform);
+
+  /* =========================================================================
+     7. RENDERING (PURE AUTHENTIC FORTNITE TEXT — NO ICONS, NO BOXES)
+     ========================================================================= */
+  const markersLayer = document.getElementById('markers-layer');
+
+  function getCoord(item) {
+    return state.movedCoords[item.id] || { x: item.x, y: item.y };
+  }
+
+  function applyMarkerCoord(id, x, y) {
+    const rx = Math.round(x * 100) / 100;
+    const ry = Math.round(y * 100) / 100;
+    const custom = state.customPins.find(p => p.id === id);
+    if (custom) { custom.x = rx; custom.y = ry; }
+    else state.movedCoords[id] = { x: rx, y: ry };
+    const el = document.querySelector(`[data-marker-id="${id}"]`);
+    if (el) { el.style.left = rx + '%'; el.style.top = ry + '%'; }
+  }
+
+  function getAllMarkers() {
+    return [
+      ...BASE_POIS.map(p => ({ ...p, cat: 'poi' })),
+      ...BASE_MARKERS,
+      ...state.customPins.map(c => ({ ...c, isCustom: true }))
+    ];
+  }
+
+  function renderMarkers() {
+    markersLayer.innerHTML = '';
+    const all = getAllMarkers();
+    // Hide our text POIs when viewing raw baked official map image or clean terrain
+    const showPoiOverlay = state.layers.poi && (state.viewMode === 'ru_mix' || state.viewMode === 'en_orig' || state.viewMode === 'custom4k');
+
+    for (const item of all) {
+      if (item.cat === 'poi') {
+        if (!showPoiOverlay) continue;
+      } else if (item.isCustom) {
+        if (!state.layers.custom && !state.layers[item.cat]) continue;
+      } else {
+        if (!state.layers[item.cat]) continue;
+      }
+
+      const pos = getCoord(item);
+      const el = document.createElement('div');
+      el.className = `marker cat-${item.cat}`;
+      el.dataset.markerId = item.id;
+      el.style.left = pos.x + '%';
+      el.style.top = pos.y + '%';
+
+      if (item.cat === 'poi') {
+        let displayText = '';
+        if (state.viewMode === 'en_orig') {
+          // Pure official English from the game
+          displayText = item.en;
+        } else {
+          // ru_mix (or custom4k): Official Russian from the game + our 3 custom names seamlessly mixed in!
+          const folk = (state.folkNames[item.id] || '').trim();
+          displayText = folk || item.ru;
+        }
+        el.innerHTML = `<div class="poi-text">${esc(displayText)}</div>`;
+      } else {
+        const isDiamond = item.cat === 'vault' || item.cat === 'secret';
+        el.innerHTML = `
+          <div class="tac-dot ${isDiamond ? 'diamond' : ''}"></div>
+          <div class="tac-label">${esc(item.name)}</div>
+        `;
+      }
+
+      el.addEventListener('pointerdown', (ev) => {
+        if (dragPinsMode) {
+          ev.stopPropagation();
+          draggingMarkerId = item.id;
+          el.classList.add('dragging');
+          viewport.setPointerCapture(ev.pointerId);
+        }
+      });
+
+      el.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (dragPinsMode || addMode) return;
+        openDetailModal(item);
+      });
+
+      markersLayer.appendChild(el);
+    }
+  }
+
+  function renderLayersGrid() {
+    const grid = document.getElementById('layers-grid');
+    const all = getAllMarkers();
+    const counts = {};
+    for (const k of Object.keys(CATEGORY_META)) counts[k] = 0;
+    for (const m of all) {
+      if (m.isCustom) counts.custom++;
+      else if (counts[m.cat] !== undefined) counts[m.cat]++;
+    }
+
+    grid.innerHTML = '';
+    for (const [key, meta] of Object.entries(CATEGORY_META)) {
+      const chip = document.createElement('div');
+      chip.className = `layer-chip ${state.layers[key] ? 'on' : ''}`;
+      chip.innerHTML = `
+        <div class="layer-left">
+          <span class="layer-swatch" style="background:${meta.color}"></span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${meta.label}</span>
+        </div>
+        <span class="layer-count">${counts[key]}</span>
+      `;
+      chip.addEventListener('click', () => {
+        state.layers[key] = !state.layers[key];
+        saveState(false);
+        renderLayersGrid();
+        renderMarkers();
+      });
+      grid.appendChild(chip);
+    }
+    document.getElementById('custom-count-tab').textContent = state.customPins.length;
+  }
+
+  function renderPoiList() {
+    const q = (document.getElementById('poi-search').value || '').trim().toLowerCase();
+    const container = document.getElementById('poi-list');
+    container.innerHTML = '';
+
+    const items = [
+      ...BASE_POIS.map(p => ({ ...p, cat: 'poi' })),
+      ...BASE_MARKERS.filter(m => ['boss', 'vault', 'npc'].includes(m.cat))
+    ];
+
+    const filtered = items.filter(it => {
+      if (!q) return true;
+      const folk = (state.folkNames[it.id] || '').toLowerCase();
+      return (it.ru || '').toLowerCase().includes(q)
+        || (it.en || '').toLowerCase().includes(q)
+        || (it.name || '').toLowerCase().includes(q)
+        || folk.includes(q)
+        || (it.desc || '').toLowerCase().includes(q);
+    });
+
+    for (const it of filtered) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      const folk = (state.folkNames[it.id] || '').trim();
+      const title = it.cat === 'poi'
+        ? (folk ? `${folk} (офиц.: ${it.ru})` : it.ru)
+        : it.name;
+      const sub = it.cat === 'poi'
+        ? `${it.en} • ${it.region}`
+        : `${CATEGORY_META[it.cat].label} • ${it.desc}`;
+
+      card.innerHTML = `
+        <div style="min-width:0">
+          <div class="item-title">${esc(title)}</div>
+          <div class="item-sub">${esc(sub)}</div>
+        </div>
+        <span style="color:var(--accent); font-size:15px; flex-shrink:0">↗</span>
+      `;
+      card.addEventListener('click', () => {
+        if (!state.layers[it.cat]) {
+          state.layers[it.cat] = true;
+          renderLayersGrid();
+          renderMarkers();
+        }
+        const pos = getCoord(it);
+        focusOnPercent(pos.x, pos.y, 1.15);
+        highlightMarker(it.id);
+        collapseDrawerMobile();
+      });
+      container.appendChild(card);
+    }
+  }
+
+  function renderSpirits() {
+    document.getElementById('spirits-list').innerHTML = SPIRITS_DATA.map(s => `
+      <div class="spirit-card">
+        <div class="spirit-head">
+          <div class="item-title">${esc(s.name)}</div>
+          <span class="spirit-tag">${esc(s.role)}</span>
+        </div>
+        <div class="item-sub">${esc(s.desc)}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderCustomList() {
+    const box = document.getElementById('custom-list');
+    if (state.customPins.length === 0) {
+      box.innerHTML = `<div class="hint-box">Пока нет своих меток. Зажми палец на карте (или нажми <b>+ Метка / Тайник</b>), чтобы отметить тайник со скриншотом.</div>`;
+      return;
+    }
+    box.innerHTML = '';
+    for (const pin of state.customPins) {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `
+        <div style="min-width:0">
+          <div class="item-title">${esc(pin.name)}${pin.photo ? ' [фото]' : ''}</div>
+          <div class="item-sub">${esc(pin.desc || 'Перейти к точке')}</div>
+        </div>
+        <span style="color:var(--accent); font-size:15px">↗</span>
+      `;
+      card.addEventListener('click', () => {
+        state.layers.custom = true;
+        renderLayersGrid();
+        renderMarkers();
+        focusOnPercent(pin.x, pin.y, 1.3);
+        highlightMarker(pin.id);
+        collapseDrawerMobile();
+      });
+      box.appendChild(card);
+    }
+  }
+
+  function highlightMarker(id) {
+    document.querySelectorAll('.marker.highlight').forEach(m => m.classList.remove('highlight'));
+    const el = document.querySelector(`[data-marker-id="${id}"]`);
+    if (el) {
+      el.classList.add('highlight');
+      setTimeout(() => el.classList.remove('highlight'), 2400);
+    }
+  }
+
+  function renderAll() {
+    renderLayersGrid();
+    renderMarkers();
+    renderPoiList();
+    renderCustomList();
+  }
+
+  /* =========================================================================
+     8. MODALS
+     ========================================================================= */
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd) bd.classList.remove('open');
+    });
+  });
+
+  function openDetailModal(item) {
+    const titleEl = document.getElementById('detail-title');
+    const pillsEl = document.getElementById('detail-pills');
+    const bodyEl = document.getElementById('detail-body');
+    const folkBox = document.getElementById('detail-folk-box');
+    const actionsEl = document.getElementById('detail-actions');
+    const pos = getCoord(item);
+
+    folkBox.style.display = 'none';
+    actionsEl.innerHTML = '';
+
+    if (item.cat === 'poi') {
+      const folk = (state.folkNames[item.id] || '').trim();
+      const note = state.folkNotes[item.id] || '';
+      titleEl.textContent = folk || item.ru;
+      pillsEl.innerHTML = `
+        <span class="info-pill">РУС: ${esc(item.ru)}</span>
+        <span class="info-pill">ENG: ${esc(item.en)}</span>
+        ${folk ? `<span class="info-pill gold">Ваше название</span>` : ''}
+      `;
+      bodyEl.innerHTML = `<div class="hint-box" style="margin-bottom:0">${esc(item.desc)}</div>`;
+      folkBox.style.display = 'block';
+      document.getElementById('input-folk-name').value = folk;
+      document.getElementById('input-folk-note').value = note;
+
+      const saveBtn = document.createElement('button');
+      saveBtn.className = 'btn btn-primary';
+      saveBtn.textContent = 'Сохранить';
+      saveBtn.onclick = () => {
+        const val = document.getElementById('input-folk-name').value.trim();
+        const nt = document.getElementById('input-folk-note').value.trim();
+        if (val) state.folkNames[item.id] = val; else delete state.folkNames[item.id];
+        if (nt) state.folkNotes[item.id] = nt; else delete state.folkNotes[item.id];
+        saveState(true);
+        renderAll();
+        closeModal('modal-detail');
+        showBanner('Название обновлено', 1800);
+      };
+      actionsEl.appendChild(saveBtn);
+    } else {
+      const meta = CATEGORY_META[item.cat] || { label: 'Метка' };
+      titleEl.textContent = item.name;
+      pillsEl.innerHTML = `
+        <span class="info-pill ${item.cat === 'boss' ? 'red' : item.cat === 'npc' ? 'green' : ''}">${meta.label}</span>
+        <span class="info-pill">X: ${pos.x.toFixed(1)}% • Y: ${pos.y.toFixed(1)}%</span>
+      `;
+      bodyEl.innerHTML = `
+        <div class="hint-box" style="margin-bottom:0">${esc(item.desc || 'Без описания')}</div>
+        ${item.photo ? `<img class="img-preview" src="${item.photo}" alt="Скриншот" />` : ''}
+      `;
+
+      if (item.isCustom) {
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn btn-primary';
+        editBtn.textContent = 'Изменить';
+        editBtn.onclick = () => {
+          closeModal('modal-detail');
+          openAddPinModal(item.x, item.y, item);
+        };
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-danger';
+        delBtn.textContent = 'Удалить';
+        delBtn.onclick = () => {
+          state.customPins = state.customPins.filter(p => p.id !== item.id);
+          saveState(true);
+          renderAll();
+          closeModal('modal-detail');
+          showBanner('Метка удалена', 1600);
+        };
+        actionsEl.appendChild(editBtn);
+        actionsEl.appendChild(delBtn);
+      }
+    }
+
+    const moveBtn = document.createElement('button');
+    moveBtn.className = 'btn btn-solid';
+    moveBtn.textContent = 'Передвинуть';
+    moveBtn.onclick = () => {
+      closeModal('modal-detail');
+      setDragPinsMode(true);
+      highlightMarker(item.id);
+    };
+    actionsEl.appendChild(moveBtn);
+
+    openModal('modal-detail');
+  }
+
+  let pendingPinCoords = { x: 50, y: 50 };
+  let editingPinId = null;
+  let pendingPhotoData = null;
+
+  function openAddPinModal(x, y, existingPin = null) {
+    pendingPinCoords = { x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 };
+    editingPinId = existingPin ? existingPin.id : null;
+    pendingPhotoData = existingPin ? (existingPin.photo || null) : null;
+
+    document.getElementById('add-modal-title').textContent = existingPin ? 'Редактировать метку' : 'Новая метка / тайник';
+    document.getElementById('pin-name').value = existingPin ? existingPin.name : '';
+    document.getElementById('pin-cat').value = existingPin ? existingPin.cat : 'secret';
+    document.getElementById('pin-desc').value = existingPin ? (existingPin.desc || '') : '';
+    document.getElementById('pin-photo').value = '';
+
+    const prev = document.getElementById('pin-photo-preview');
+    if (pendingPhotoData) { prev.src = pendingPhotoData; prev.style.display = 'block'; }
+    else prev.style.display = 'none';
+    openModal('modal-add');
+  }
+
+  document.getElementById('pin-photo').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        pendingPhotoData = c.toDataURL('image/jpeg', 0.72);
+        const prev = document.getElementById('pin-photo-preview');
+        prev.src = pendingPhotoData;
+        prev.style.display = 'block';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('btn-save-pin').addEventListener('click', () => {
+    const name = document.getElementById('pin-name').value.trim();
+    if (!name) { showBanner('Введи название метки', 2000); return; }
+    const cat = document.getElementById('pin-cat').value;
+    const desc = document.getElementById('pin-desc').value.trim();
+
+    if (editingPinId) {
+      const target = state.customPins.find(p => p.id === editingPinId);
+      if (target) { target.name = name; target.cat = cat; target.desc = desc; target.photo = pendingPhotoData; }
+    } else {
+      state.customPins.push({
+        id: 'cp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        name, cat, desc, x: pendingPinCoords.x, y: pendingPinCoords.y, photo: pendingPhotoData
+      });
+    }
+    state.layers.custom = true;
+    if (state.layers[cat] !== undefined) state.layers[cat] = true;
+    saveState(true);
+    renderAll();
+    closeModal('modal-add');
+    showBanner('Метка сохранена на карте', 2000);
+  });
+
+  /* =========================================================================
+     9. DUO SYNC, CUSTOM FONT UPLOAD & JSON BACKUP
+     ========================================================================= */
+  const clientId = 'u_' + Math.random().toString(36).slice(2, 8);
+  let roomEventSource = null;
+
+  function buildSharePayload(includePhotos = false) {
+    return {
+      v: 4,
+      folkNames: state.folkNames,
+      folkNotes: state.folkNotes,
+      movedCoords: state.movedCoords,
+      customPins: state.customPins.map(p => includePhotos ? p : { ...p, photo: undefined })
+    };
+  }
+
+  function mergePayload(data, notify = true) {
+    if (!data || typeof data !== 'object') return;
+    if (data.folkNames) Object.assign(state.folkNames, data.folkNames);
+    if (data.folkNotes) Object.assign(state.folkNotes, data.folkNotes);
+    if (data.movedCoords) Object.assign(state.movedCoords, data.movedCoords);
+    if (Array.isArray(data.customPins)) {
+      const byId = new Map(state.customPins.map(p => [p.id, p]));
+      for (const np of data.customPins) {
+        const existing = byId.get(np.id);
+        byId.set(np.id, existing && existing.photo && !np.photo ? { ...np, photo: existing.photo } : np);
+      }
+      state.customPins = [...byId.values()];
+    }
+    saveState(false);
+    renderAll();
+    if (notify) showBanner('Карта синхронизирована', 2200);
+  }
+
+  function encodeB64(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeB64(str) {
+    const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function checkUrlHashSync() {
+    try {
+      const h = window.location.hash || '';
+      if (h.startsWith('#sync=')) {
+        mergePayload(decodeB64(h.slice(6)), true);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else if (h.startsWith('#room=')) {
+        const rc = decodeURIComponent(h.slice(6)).trim();
+        if (rc) { state.roomCode = rc; saveState(false); connectLiveRoom(rc); }
+      }
+    } catch (e) {}
+  }
+
+  function setSyncDot(status) {
+    document.getElementById('sync-dot').className = 'sync-dot ' + (status === 'ok' ? 'ok' : status === 'busy' ? 'busy' : '');
+  }
+
+  function connectLiveRoom(code) {
+    if (roomEventSource) { roomEventSource.close(); roomEventSource = null; }
+    const clean = (code || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    const statusEl = document.getElementById('room-status');
+    if (!clean) {
+      state.roomCode = '';
+      setSyncDot('');
+      statusEl.textContent = 'Не подключено (локальный режим)';
+      saveState(false);
+      return;
+    }
+    state.roomCode = clean;
+    document.getElementById('input-room-code').value = clean;
+    saveState(false);
+    setSyncDot('busy');
+    statusEl.textContent = `Подключение к комнате ${clean}...`;
+
+    const topic = 'fninf_bb_atlas_' + clean.toLowerCase();
+    try {
+      roomEventSource = new EventSource(`https://ntfy.sh/${topic}/sse?since=24h`);
+      roomEventSource.onopen = () => {
+        setSyncDot('ok');
+        statusEl.textContent = `Подключено к комнате «${clean}» — изменения синхронизируются автоматически.`;
+      };
+      roomEventSource.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (!msg.message) return;
+          const pkt = JSON.parse(msg.message);
+          if (pkt.sender === clientId) return;
+          mergePayload(pkt.payload, true);
+        } catch (e) {}
+      };
+      roomEventSource.onerror = () => {
+        setSyncDot('');
+        statusEl.textContent = 'Живая комната недоступна в этой сети — используй кнопку «Скопировать ссылку для Юры».';
+      };
+    } catch (e) { setSyncDot(''); }
+  }
+
+  let pushTimer = null;
+  function pushRoomUpdate() {
+    if (!state.roomCode) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => {
+      const topic = 'fninf_bb_atlas_' + state.roomCode.toLowerCase();
+      const body = JSON.stringify({ sender: clientId, payload: buildSharePayload(false) });
+      fetch(`https://ntfy.sh/${topic}`, { method: 'POST', body }).catch(() => {});
+    }, 450);
+  }
+
+  document.getElementById('btn-copy-share-link').addEventListener('click', async () => {
+    const base = window.location.href.split('#')[0];
+    const link = base + '#sync=' + encodeB64(buildSharePayload(false));
+    try {
+      await navigator.clipboard.writeText(link);
+      showBanner('Ссылка скопирована — кидай Юре в мессенджер', 2800);
+    } catch {
+      prompt('Скопируй ссылку и отправь Юре:', link);
+    }
+  });
+
+  document.getElementById('btn-connect-room').addEventListener('click', () => {
+    const val = document.getElementById('input-room-code').value.trim();
+    connectLiveRoom(val);
+    if (val) pushRoomUpdate();
+  });
+
+  document.getElementById('btn-upload-font').addEventListener('click', () => {
+    document.getElementById('input-custom-font').click();
+  });
+  document.getElementById('input-custom-font').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      await idbPut('customFont', r.result).catch(() => {});
+      await applyCustomFontBuffer(r.result);
+      closeModal('modal-duo');
+      showBanner('Шрифт загружен и применён к карте', 2400);
+    };
+    r.readAsArrayBuffer(f);
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(buildSharePayload(true), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'barrier-bay-atlas-backup.json';
+    a.click();
+    showBanner('Бэкап сохранён', 2000);
+  });
+
+  document.getElementById('btn-import-json').addEventListener('click', () => {
+    document.getElementById('input-import-json').click();
+  });
+  document.getElementById('input-import-json').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try { mergePayload(JSON.parse(r.result), true); closeModal('modal-duo'); }
+      catch { showBanner('Ошибка чтения файла', 2400); }
+    };
+    r.readAsText(f);
+  });
+
+  document.getElementById('btn-reset-all').addEventListener('click', () => {
+    if (!confirm('Сбросить все пользовательские метки и сдвинутые координаты?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  });
+
+  /* =========================================================================
+     10. UI CONTROLS
+     ========================================================================= */
+  const drawer = document.getElementById('drawer');
+  function collapseDrawerMobile() {
+    if (window.innerWidth < 900) drawer.classList.add('collapsed');
+  }
+
+  document.getElementById('drawer-handle-area').addEventListener('click', (e) => {
+    if (e.target.closest('[data-tab]')) return;
+    drawer.classList.toggle('collapsed');
+  });
+  document.getElementById('btn-toggle-sidebar').addEventListener('click', () => drawer.classList.toggle('collapsed'));
+
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      ['layers', 'pois', 'spirits', 'custom'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+      drawer.classList.remove('collapsed');
+    });
+  });
+
+  document.querySelectorAll('[data-viewmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.viewMode = btn.dataset.viewmode;
+      saveState(false);
+      applyMapSource();
+    });
+  });
+
+  document.getElementById('btn-add-mode').addEventListener('click', () => setAddMode(!addMode));
+  document.getElementById('btn-add-from-tab').addEventListener('click', () => setAddMode(true));
+  document.getElementById('btn-drag-mode').addEventListener('click', () => setDragPinsMode(!dragPinsMode));
+
+  document.getElementById('btn-ghost-toggle').addEventListener('click', () => {
+    ghostOn = !ghostOn;
+    document.getElementById('btn-ghost-toggle').classList.toggle('active', ghostOn);
+    ghostImg.classList.toggle('show', ghostOn);
+  });
+
+  document.getElementById('btn-duo-modal').addEventListener('click', () => {
+    document.getElementById('input-room-code').value = state.roomCode || 'BARRIER-DUO';
+    openModal('modal-duo');
+  });
+
+  document.getElementById('btn-install-help').addEventListener('click', () => openModal('modal-install'));
+  document.getElementById('btn-pwa-prompt').addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('btn-pwa-prompt').style.display = 'none';
+  });
+
+  document.getElementById('btn-upload-map').addEventListener('click', () => {
+    document.getElementById('input-4k-map').click();
+  });
+  document.getElementById('input-4k-map').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      cachedCustom4k = reader.result;
+      await idbPut('bg4k', cachedCustom4k).catch(() => {});
+      state.viewMode = 'custom4k';
+      saveState(false);
+      applyMapSource();
+      showBanner('Твоя 4K карта загружена и сохранена', 2600);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const gridOverlay = document.getElementById('grid-overlay');
+  const gridBtn = document.getElementById('btn-grid-toggle');
+  function applyGrid() {
+    gridOverlay.classList.toggle('show', state.grid);
+    gridBtn.classList.toggle('active', state.grid);
+  }
+  applyGrid();
+  gridBtn.addEventListener('click', () => { state.grid = !state.grid; applyGrid(); saveState(false); });
+
+  document.getElementById('btn-only-poi').addEventListener('click', () => {
+    Object.keys(CATEGORY_META).forEach(k => state.layers[k] = (k === 'poi'));
+    saveState(false); renderAll();
+  });
+  document.getElementById('btn-all-on').addEventListener('click', () => {
+    Object.keys(CATEGORY_META).forEach(k => state.layers[k] = true);
+    saveState(false); renderAll();
+  });
+  document.getElementById('btn-refresh-api').addEventListener('click', () => fetchOfficialFortniteAPI(true));
+
+  document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1.32));
+  document.getElementById('btn-zoom-out').addEventListener('click', () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1 / 1.32));
+  document.getElementById('btn-zoom-reset').addEventListener('click', resetView);
+  document.getElementById('poi-search').addEventListener('input', renderPoiList);
+
+  let bannerTimer = null;
+  function showBanner(text, ms = 2500) {
+    const el = document.getElementById('status-banner');
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  /* =========================================================================
+     11. BOOTSTRAP
+     ========================================================================= */
+  if (window.innerWidth >= 900) drawer.classList.remove('collapsed');
+  idbGet('customFont').then(buf => { if (buf) applyCustomFontBuffer(buf); });
+  renderSpirits();
+  renderAll();
+  resetView();
+  checkUrlHashSync();
+  if (state.roomCode) connectLiveRoom(state.roomCode);
+  fetchOfficialFortniteAPI(false);
+})();
+</script>
+</body>
+</html>
